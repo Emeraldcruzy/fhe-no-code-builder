@@ -1,0 +1,47 @@
+{
+  "name": "fhe-no-code-builder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Natural language to reusable Zama FHEVM DApps with x402 payment gating and optional VPS deployment.",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm:agent\" \"npm:frontend\"",
+    "agent": "node agent/index.js",
+    "frontend": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:sepolia": "hardhat run scripts/deploy-generated.js --network sepolia",
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "@fhevm/solidity": "^0.8.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@zama-fhe/oracle-solidity": "^0.2.0",
+    "axios": "^1.7.9",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.13.5",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "morgan": "^1.10.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.0.7",
+    "x402": "^0.6.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.0.8",
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.17.0",
+    "hardhat": "^2.22.17",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
